@@ -270,6 +270,46 @@ Pressurant mass usage per step (ideal gas):
 dm = (tank_pressure * displaced_volume) / (R * T)
 ```
 
+### 9) Model validity limits (engineering guidance)
+These limits are not failures; they are warnings that results may be less reliable and should be validated with higher-fidelity tools.
+
+- Thin-wall tank sizing assumes r/t > 10. When r/t <= 10, use thick-wall formulas or FEA.
+- Ideal-gas COPV blowdown ignores heat transfer, regulator dynamics, and two-phase effects.
+- No aerodynamic drag or atmospheric variation is modeled.
+- No slosh, feedline losses, or injector pressure drops are modeled.
+- Guidance is open-loop PD (not optimal control), so hover/landing precision is limited.
+- Constant Isp and mixture ratio are assumed across throttle and time.
+
+### 10) Symbols glossary (most-used)
+```
+T      = thrust [N]
+mdot   = total propellant mass flow [kg/s]
+Isp    = specific impulse [s]
+Ve     = effective exhaust velocity [m/s]
+m      = vehicle mass [kg]
+m0     = initial (wet) mass [kg]
+mf     = final (dry) mass [kg]
+g, g0  = gravity [m/s^2]
+z      = altitude [m]
+v      = velocity [m/s]
+a      = acceleration [m/s^2]
+OF     = oxidizer-to-fuel mass ratio [-]
+P      = pressure [Pa or psi]
+T_K    = temperature [K]
+R      = gas constant [J/(kg*K)]
+gamma  = Cp/Cv [-]
+```
+
+### 11) Units and standard conditions (quick table)
+```
+Length: m, ft, in
+Mass: kg, lb
+Force: N, kN, lbf
+Pressure: Pa, kPa, MPa, bar, psi/psia
+Temperature: K, R
+Flow: kg/s, ft^3/min (ACFM/SCFM)
+```
+
 ## Structure
 - `apps/desktop` – Electron + React renderer and main process.
 - `backend` – FastAPI service for sizing + simulation.

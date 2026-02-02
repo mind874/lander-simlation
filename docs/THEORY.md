@@ -211,3 +211,46 @@ Key parity steps (see `backend/app/chimp_lander_parity.py`):
 - Regulator SCFM from CFM with standard conditions in Rankine.
 
 When we add a physics-correct mode, it must be gated behind a toggle to avoid breaking parity. 
+
+## 11) Model Validity Limits (Engineering Guidance)
+
+These limits are not failures; they are warnings that results may be less reliable and should be validated with higher-fidelity tools.
+
+- Thin-wall tank sizing assumes r/t > 10. When r/t <= 10, use thick-wall formulas or FEA.
+- Ideal-gas COPV blowdown ignores heat transfer, regulator dynamics, and two-phase effects.
+- No aerodynamic drag or atmospheric variation is modeled.
+- No slosh, feedline losses, or injector pressure drops are modeled.
+- Guidance is open-loop PD (not optimal control), so hover/landing precision is limited.
+- Constant Isp and mixture ratio are assumed across throttle and time.
+
+## 12) Symbols Glossary (Most-Used)
+
+```
+T      = thrust [N]
+mdot   = total propellant mass flow [kg/s]
+Isp    = specific impulse [s]
+Ve     = effective exhaust velocity [m/s]
+m      = vehicle mass [kg]
+m0     = initial (wet) mass [kg]
+mf     = final (dry) mass [kg]
+g, g0  = gravity [m/s^2]
+z      = altitude [m]
+v      = velocity [m/s]
+a      = acceleration [m/s^2]
+OF     = oxidizer-to-fuel mass ratio [-]
+P      = pressure [Pa or psi]
+T_K    = temperature [K]
+R      = gas constant [J/(kg*K)]
+gamma  = Cp/Cv [-]
+```
+
+## 13) Units and Standard Conditions (Quick Table)
+
+```
+Length: m, ft, in
+Mass: kg, lb
+Force: N, kN, lbf
+Pressure: Pa, kPa, MPa, bar, psi/psia
+Temperature: K, R
+Flow: kg/s, ft^3/min (ACFM/SCFM)
+```
