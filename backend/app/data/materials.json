@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "name": "AL 5052",
+      "density_kg_m3": 2730.0,
+      "yield_strength_psi": 30000.0,
+      "ultimate_strength_psi": 22000.0
+    }
+  ]
+}

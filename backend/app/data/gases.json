@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "name": "Nitrogen",
+      "gas_constant_j_kg_k": 296.7,
+      "gamma": 1.4,
+      "jt_r_per_psi": 0.0263
+    },
+    {
+      "name": "Helium",
+      "gas_constant_j_kg_k": 2079.0,
+      "gamma": 1.68,
+      "jt_r_per_psi": -0.0074
+    },
+    {
+      "name": "Argon",
+      "gas_constant_j_kg_k": 208.1,
+      "gamma": 1.66,
+      "jt_r_per_psi": 0.03599
+    },
+    {
+      "name": "Air",
+      "gas_constant_j_kg_k": 287.0,
+      "gamma": 1.4,
+      "jt_r_per_psi": 0.02482
+    }
+  ]
+}

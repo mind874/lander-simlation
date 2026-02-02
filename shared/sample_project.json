@@ -1,0 +1,103 @@
+{
+  "schema_version": "0.1.0",
+  "name": "Chimp Lander",
+  "scenarios": [
+    {
+      "id": "chimp",
+      "name": "Chimp Lander",
+      "inputs": {
+        "mission": {
+          "target_altitude": { "value": 50.0, "unit": "m" },
+          "hover_time": { "value": 5.0, "unit": "s" },
+          "hover_time_case2": { "value": 10.0, "unit": "s" },
+          "constraints": {
+            "max_accel_up": { "value": 5.0, "unit": "m/s^2" },
+            "max_accel_down": { "value": 5.0, "unit": "m/s^2" },
+            "max_vel_up": { "value": 3.0, "unit": "m/s" },
+            "max_vel_down": { "value": 3.0, "unit": "m/s" }
+          },
+          "ambient_pressure": { "value": 12.2, "unit": "psia" }
+        },
+        "vehicle": {
+          "dry_mass": { "value": 229.3578, "unit": "kg" },
+          "twr_initial_target": 1.2,
+          "twr_final_target": 0.8,
+          "mass_growth_fraction": 0.0
+        },
+        "propulsion": {
+          "thrust_min": { "value": 1800.0, "unit": "N" },
+          "thrust_max": { "value": 3600.0, "unit": "N" },
+          "isp": { "value": 230.0, "unit": "s" },
+          "mixture_ratio": 1.2,
+          "mdot_min": { "value": 0.857, "unit": "kg/s" },
+          "mdot_max": { "value": 1.5, "unit": "kg/s" }
+        },
+        "propellants": {
+          "fuel_name": "IPA(L)",
+          "ox_name": "O2(L)",
+          "fuel_mass": { "value": 34.7512, "unit": "kg" },
+          "ox_mass": { "value": 41.7014, "unit": "kg" },
+          "fuel_density": { "value": 748.0, "unit": "kg/m^3" },
+          "ox_density": { "value": 1050.0, "unit": "kg/m^3" },
+          "fuel_temperature": { "value": 297.0, "unit": "K" },
+          "ox_temperature": { "value": 93.0, "unit": "K" },
+          "fuel_ullage_fraction": 0.0,
+          "ox_ullage_fraction": 0.0,
+          "fuel_reserve_fraction": 0.0,
+          "ox_reserve_fraction": 0.0,
+          "fuel_unusable_fraction": 0.0,
+          "ox_unusable_fraction": 0.0
+        },
+        "tanks": [
+          {
+            "name": "Fuel",
+            "shape": "cylinder",
+            "material": "AL 5052",
+            "meop": { "value": 450.0, "unit": "psi" },
+            "fos": 2.0,
+            "outer_diameter": { "value": 9.685, "unit": "in" },
+            "ullage": 0.0
+          },
+          {
+            "name": "Oxidizer",
+            "shape": "cylinder",
+            "material": "AL 5052",
+            "meop": { "value": 450.0, "unit": "psi" },
+            "fos": 2.0,
+            "outer_diameter": { "value": 9.685, "unit": "in" },
+            "ullage": 0.0
+          }
+        ],
+        "pressurant": {
+          "gas": "Nitrogen",
+          "gas_constant": { "value": 296.7, "unit": "J/(kg*K)" },
+          "gas_gamma": 1.4,
+          "initial_pressure": { "value": 4500.0, "unit": "psi" },
+          "initial_temperature": { "value": 298.0, "unit": "K" },
+          "regulator_setpoint": { "value": 450.0, "unit": "psi" },
+          "lower_limit": { "value": 600.0, "unit": "psi" },
+          "copv_volume": { "value": 0.02330633, "unit": "m^3" },
+          "sizing_method": "isentropic",
+          "scheme": "regulated",
+          "copv_shape": "sphere",
+          "copv_material": "AL 5052",
+          "copv_fos": 2.0,
+          "copv_outer_diameter": { "value": 6.0, "unit": "in" }
+        },
+        "regulator": {
+          "standard_pressure": { "value": 14.7, "unit": "psia" },
+          "standard_temperature": { "value": 528.0, "unit": "R" }
+        },
+        "simulation": {
+          "mode": "auto",
+          "dt": { "value": 0.05, "unit": "s" },
+          "max_time": { "value": 120.0, "unit": "s" },
+          "gravity": { "value": 9.81, "unit": "m/s^2" },
+          "initial_altitude": { "value": 0.0, "unit": "m" },
+          "initial_velocity": { "value": 0.0, "unit": "m/s" },
+          "segments": []
+        }
+      }
+    }
+  ]
+}
