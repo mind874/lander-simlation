@@ -151,11 +151,11 @@ State vector:
 - velocity v
 - acceleration a
 
-Update at fixed dt (explicit Euler):
+Update at fixed dt (semi-implicit Euler):
 
 - a = (T - m * g) / m
 - v = v + a * dt
-- z = z + v * dt
+- z = z + v * dt  (using updated v)
 
 Mass depletion:
 
