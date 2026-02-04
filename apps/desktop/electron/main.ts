@@ -27,6 +27,21 @@ const resolveBackendDir = () =>
     ? path.join(process.resourcesPath, 'backend')
     : path.join(resolveRepoRoot(), 'backend');
 
+const resolveBackendExecutable = () => {
+  if (!app.isPackaged) return null;
+  const backendDir = resolveBackendDir();
+  const exeName = process.platform === 'win32' ? 'lander-backend.exe' : 'lander-backend';
+  const directPath = path.join(backendDir, exeName);
+  if (fsSync.existsSync(directPath)) {
+    return directPath;
+  }
+  const nestedPath = path.join(backendDir, 'lander-backend', exeName);
+  if (fsSync.existsSync(nestedPath)) {
+    return nestedPath;
+  }
+  return null;
+};
+
 const resolvePythonPath = (backendDir: string) => {
   const venvUnix = path.join(backendDir, '.venv', 'bin', 'python');
   const venvWindows = path.join(backendDir, '.venv', 'Scripts', 'python.exe');
@@ -114,11 +129,18 @@ const startBackend = async () => {
   };
 
   const customCmd = process.env.LANDER_BACKEND_CMD;
+  const packagedExecutable = resolveBackendExecutable();
   if (customCmd) {
     backendProcess = spawn(customCmd, {
       cwd: backendDir,
       env,
       shell: true,
+      stdio: 'ignore'
+    });
+  } else if (packagedExecutable) {
+    backendProcess = spawn(packagedExecutable, {
+      cwd: backendDir,
+      env,
       stdio: 'ignore'
     });
   } else {

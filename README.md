@@ -379,3 +379,19 @@ The script will use `backend/.venv` if it exists; otherwise ensure `uvicorn` is 
 ```bash
 ./scripts/first-run.sh
 ```
+
+## Packaging (DMG + EXE)
+Build the Python backend binary and the Electron app bundle:
+
+```bash
+cd apps/desktop
+npm run dist
+```
+
+Artifacts land in `apps/desktop/dist-app/`:
+- macOS: `.dmg`
+- Windows: `.exe` installer
+
+Notes:
+- Builds are unsigned by default; macOS/Windows will show a warning on first launch.
+- To sign/notarize later, add your Apple Developer ID or Windows code-signing certificate.

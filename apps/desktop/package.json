@@ -10,6 +10,8 @@
     "dev:main": "tsc -p tsconfig.main.json --watch",
     "dev:electron": "wait-on tcp:${VITE_PORT:-5173} dist-electron/main.js dist-electron/preload.js && VITE_DEV_SERVER_URL=http://localhost:${VITE_PORT:-5173} electron .",
     "build": "tsc -p tsconfig.main.json && vite build",
+    "build:backend": "node ../../scripts/build-backend.mjs",
+    "dist": "npm run build && npm run build:backend && electron-builder",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -25,8 +27,33 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
     "electron": "^30.0.6",
+    "electron-builder": "^24.13.3",
     "typescript": "^5.7.3",
     "vite": "^5.4.14",
     "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.mind874.lander",
+    "productName": "Lander Simulation",
+    "directories": {
+      "output": "dist-app"
+    },
+    "files": [
+      "dist-electron/**",
+      "dist/renderer/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../../backend/dist",
+        "to": "backend"
+      }
+    ],
+    "mac": {
+      "target": ["dmg"]
+    },
+    "win": {
+      "target": ["nsis"]
+    }
   }
 }
