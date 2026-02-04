@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#0b0f14"/>
+  <rect x="40" y="40" width="1120" height="620" rx="18" fill="#121923" stroke="#1f2b3a" stroke-width="2"/>
+  <text x="70" y="90" fill="#cfe3ff" font-family="Arial, sans-serif" font-size="22">Lander Sizing + Simulation — App Overview (replace with real screenshot)</text>
+
+  <rect x="70" y="130" width="180" height="500" rx="12" fill="#0f141c" stroke="#1b2838"/>
+  <text x="90" y="160" fill="#7fbf7f" font-family="Arial, sans-serif" font-size="14">Navigation</text>
+  <rect x="90" y="190" width="140" height="18" rx="6" fill="#22314a"/>
+  <rect x="90" y="220" width="140" height="18" rx="6" fill="#22314a"/>
+  <rect x="90" y="250" width="140" height="18" rx="6" fill="#22314a"/>
+  <rect x="90" y="280" width="140" height="18" rx="6" fill="#22314a"/>
+
+  <rect x="270" y="130" width="360" height="500" rx="12" fill="#101721" stroke="#1b2838"/>
+  <text x="290" y="160" fill="#cfe3ff" font-family="Arial, sans-serif" font-size="14">Scenario Inputs (2-column layout)</text>
+  <rect x="290" y="190" width="150" height="28" rx="6" fill="#1a2a2a"/>
+  <rect x="450" y="190" width="150" height="28" rx="6" fill="#1a2a2a"/>
+  <rect x="290" y="230" width="150" height="28" rx="6" fill="#1a2a2a"/>
+  <rect x="450" y="230" width="150" height="28" rx="6" fill="#1a2a2a"/>
+  <rect x="290" y="270" width="310" height="80" rx="8" fill="#132033"/>
+  <text x="300" y="320" fill="#7fbf7f" font-family="Arial, sans-serif" font-size="12">Input groups</text>
+
+  <rect x="650" y="130" width="470" height="500" rx="12" fill="#0f141c" stroke="#1b2838"/>
+  <text x="670" y="160" fill="#cfe3ff" font-family="Arial, sans-serif" font-size="14">Outputs + Simulation</text>
+  <rect x="670" y="190" width="430" height="150" rx="10" fill="#162236"/>
+  <text x="680" y="220" fill="#7fbf7f" font-family="Arial, sans-serif" font-size="12">Simulation playback</text>
+  <rect x="670" y="360" width="205" height="120" rx="8" fill="#101721"/>
+  <rect x="895" y="360" width="205" height="120" rx="8" fill="#101721"/>
+  <rect x="670" y="500" width="430" height="100" rx="8" fill="#101721"/>
+</svg>

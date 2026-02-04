@@ -280,7 +280,26 @@ These limits are not failures; they are warnings that results may be less reliab
 - Guidance is open-loop PD (not optimal control), so hover/landing precision is limited.
 - Constant Isp and mixture ratio are assumed across throttle and time.
 
-### 10) Symbols glossary (most-used)
+### 10) Physics visual overview
+```
+Inputs -> Sizing (parity or engineering) -> Simulation -> Playback/Plots
+
+Sizing:
+  TWR targets + thrust + Isp + OF
+        |
+        v
+  Mass closure -> propellant split -> tank volumes
+        |
+        v
+  Tank thickness/mass + COPV sizing + regulator SCFM
+
+Simulation:
+  Throttle (auto/schedule) -> Thrust -> mdot -> mass
+                          \-> Accel -> Vel -> Altitude
+  Pressurant: displaced volume -> COPV pressure + gas mass
+```
+
+### 11) Symbols glossary (most-used)
 ```
 T      = thrust [N]
 mdot   = total propellant mass flow [kg/s]
@@ -300,20 +319,23 @@ R      = gas constant [J/(kg*K)]
 gamma  = Cp/Cv [-]
 ```
 
-### 11) Units and standard conditions (quick table)
-```
-Length: m, ft, in
-Mass: kg, lb
-Force: N, kN, lbf
-Pressure: Pa, kPa, MPa, bar, psi/psia
-Temperature: K, R
-Flow: kg/s, ft^3/min (ACFM/SCFM)
-```
-
 ## Structure
 - `apps/desktop` – Electron + React renderer and main process.
 - `backend` – FastAPI service for sizing + simulation.
 - `shared` – Shared schemas / sample project files.
+
+## Using the app (local)
+1) Run `./run.sh` (one command setup + run).
+2) When the app opens, edit Scenario Inputs in the left panel.
+3) Click "Run sizing" and "Run simulation".
+4) Use the playback toolbar to scrub and compare plots.
+5) Save projects from the File menu (when enabled in your build).
+
+## Screenshots (add your current UI)
+Place images in `docs/images/` and keep names stable so README stays accurate.
+
+![App overview](docs/images/app-overview.svg)
+![Simulation playback](docs/images/simulation-playback.svg)
 
 ## Quick start (dev)
 
